@@ -2,13 +2,13 @@
 import CtaBand from '../components/CtaBand.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { featuredProjects } from '../data/projects';
-import { localBusinessSchema, organizationSchema, websiteSchema } from '../data/seo';
+import { localBusinessSchema, organizationSchema, siteNavigationSchema, websiteSchema } from '../data/seo';
 import { processSteps, services } from '../data/services';
 import { site, technologies } from '../data/site';
 
 const schema = {
   '@context': 'https://schema.org',
-  '@graph': [organizationSchema, localBusinessSchema, websiteSchema],
+  '@graph': [organizationSchema, localBusinessSchema, websiteSchema, siteNavigationSchema],
 };
 ---
 

@@ -1,5 +1,12 @@
 import { site } from './site';
 
+const mainNavigation = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Servicios', path: '/servicios/' },
+  { name: 'Portafolio', path: '/portafolio/' },
+  { name: 'Contacto', path: '/contacto/' },
+];
+
 export function breadcrumbSchema(items: { name: string; path: string }[]) {
   return {
     '@context': 'https://schema.org',
@@ -91,4 +98,17 @@ export const websiteSchema = {
   url: `${site.url}/`,
   inLanguage: 'es-PE',
   publisher: { '@id': `${site.url}/#organization` },
+};
+
+export const siteNavigationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': `${site.url}/#site-navigation`,
+  name: 'Navegación principal de LyR SAC',
+  itemListElement: mainNavigation.map((item, index) => ({
+    '@type': 'SiteNavigationElement',
+    position: index + 1,
+    name: item.name,
+    url: new URL(item.path, site.url).toString(),
+  })),
 };
