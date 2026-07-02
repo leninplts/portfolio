@@ -1,43 +1,38 @@
-# Astro Starter Kit: Minimal
+# LyR SAC Portafolio v2
+
+Migración del portafolio estático a Astro. La versión anterior queda intacta en `../portafolio_v1`.
+
+## Comandos
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
+npm run build
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Estructura
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+public/              Assets estáticos migrados
+src/components/      Componentes Astro e islas con JS mínimo
+src/data/            Contenido compartido de sitio, servicios y proyectos
+src/layouts/         Layout base con SEO
+src/pages/           Rutas públicas y redirecciones legacy
+src/styles/          Estilos globales responsive
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Rutas
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `/`
+- `/servicios/`
+- `/portafolio/`
+- `/contacto/`
+- `/Servicios.dc.html`, `/Portafolio.dc.html`, `/Contacto.dc.html` redirigen a las rutas nuevas.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Docker
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```sh
+docker build -t lyr-portafolio-v2 .
+docker run --rm -p 8080:80 lyr-portafolio-v2
+```

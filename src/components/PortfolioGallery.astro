@@ -1,0 +1,200 @@
+---
+import { filters, projects } from '../data/projects';
+
+const portfolioData = JSON.stringify(projects).replace(/</g, '\\u003c');
+---
+
+<section class="portfolio-shell" data-portfolio-root>
+  <div class="container">
+    <div class="portfolio-filters" aria-label="Filtrar proyectos">
+      {filters.map((filter) => (
+        <button
+          class:list={['filter-button', filter === 'Todos' && 'is-active']}
+          type="button"
+          data-filter={filter}
+          aria-pressed={filter === 'Todos' ? 'true' : 'false'}
+        >
+          {filter}
+        </button>
+      ))}
+    </div>
+
+    <div class="portfolio-grid">
+      {projects.map((project, index) => (
+        <button
+          class="project-card portfolio-card"
+          type="button"
+          data-project-index={index}
+          data-categories={project.categories.join('|')}
+          data-reveal
+          data-reveal-delay={String((index % 3) * 80)}
+          aria-label={`Ver galería de ${project.title}`}
+        >
+          <div class="project-thumb">
+            <img
+              src={project.thumb}
+              alt={`Captura del proyecto ${project.title} de LyR SAC`}
+              loading={index < 3 ? 'eager' : 'lazy'}
+              decoding="async"
+              style={`object-position: ${project.thumbPosition ?? 'top center'};`}
+            />
+          </div>
+          <div class="project-body">
+            <span class="project-label">{project.label}</span>
+            <span class="project-title">{project.title}</span>
+            <span class="project-description">{project.description}</span>
+            <span class="project-link-text">Ver galería →</span>
+          </div>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<div class="portfolio-modal" data-portfolio-modal role="dialog" aria-modal="true" aria-labelledby="portfolio-modal-title" hidden>
+  <div class="modal-dialog" role="document">
+    <div class="modal-header">
+      <div>
+        <div class="modal-label" data-modal-label></div>
+        <div class="modal-title" id="portfolio-modal-title" data-modal-title></div>
+      </div>
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar galería">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-viewer">
+        <div class="modal-scroll">
+          <img class="modal-image" data-modal-image alt="" />
+        </div>
+        <button class="modal-arrow modal-prev" type="button" data-modal-prev aria-label="Imagen anterior">‹</button>
+        <button class="modal-arrow modal-next" type="button" data-modal-next aria-label="Imagen siguiente">›</button>
+        <div class="modal-counter" data-modal-counter></div>
+      </div>
+      <div class="modal-caption" data-modal-caption></div>
+    </div>
+
+    <div class="modal-thumbs" data-modal-thumbs aria-label="Miniaturas de la galería"></div>
+  </div>
+</div>
+
+<script type="application/json" id="portfolio-data" set:html={portfolioData}></script>
+
+<script>
+  const portfolioRoot = document.querySelector('[data-portfolio-root]');
+  const portfolioModal = document.querySelector('[data-portfolio-modal]');
+  const portfolioDataEl = document.getElementById('portfolio-data');
+
+  if (portfolioRoot && portfolioModal && portfolioDataEl) {
+    const projects = JSON.parse(portfolioDataEl.textContent || '[]');
+    const filterButtons = Array.from(portfolioRoot.querySelectorAll('[data-filter]'));
+    const cards = Array.from(portfolioRoot.querySelectorAll('[data-project-index]'));
+    const closeButton = portfolioModal.querySelector('[data-modal-close]');
+    const prevButton = portfolioModal.querySelector('[data-modal-prev]');
+    const nextButton = portfolioModal.querySelector('[data-modal-next]');
+    const titleEl = portfolioModal.querySelector('[data-modal-title]');
+    const labelEl = portfolioModal.querySelector('[data-modal-label]');
+    const imageEl = portfolioModal.querySelector('[data-modal-image]');
+    const counterEl = portfolioModal.querySelector('[data-modal-counter]');
+    const captionEl = portfolioModal.querySelector('[data-modal-caption]');
+    const thumbsEl = portfolioModal.querySelector('[data-modal-thumbs]');
+    let activeProject = null;
+    let activeIndex = 0;
+    let lastFocus = null;
+
+    const setFilter = (filter) => {
+      filterButtons.forEach((button) => {
+        const active = button.getAttribute('data-filter') === filter;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      cards.forEach((card) => {
+        const categories = (card.getAttribute('data-categories') || '').split('|');
+        card.hidden = filter !== 'Todos' && !categories.includes(filter);
+      });
+    };
+
+    const renderModal = () => {
+      if (!activeProject) return;
+      const gallery = (activeProject.gallery || []).filter((item) => item.src);
+      const current = gallery[activeIndex] || {};
+      if (!current.src) return;
+
+      titleEl.textContent = activeProject.title;
+      labelEl.textContent = activeProject.label;
+      captionEl.textContent = current.label || '';
+      counterEl.textContent = gallery.length > 1 ? `${activeIndex + 1} / ${gallery.length}` : '';
+
+      imageEl.hidden = false;
+      imageEl.src = current.src;
+      imageEl.alt = current.label || activeProject.title;
+
+      prevButton.hidden = gallery.length < 2;
+      nextButton.hidden = gallery.length < 2;
+      thumbsEl.innerHTML = gallery
+        .map((item, index) => {
+          const activeClass = index === activeIndex ? ' is-active' : '';
+          const background = `style="background-image: url('${item.src}')"`;
+          const label = item.label || `Imagen ${index + 1}`;
+          return `<button class="modal-thumb${activeClass}" type="button" data-thumb-index="${index}" aria-label="${label}" ${background}></button>`;
+        })
+        .join('');
+    };
+
+    const openProject = (index) => {
+      activeProject = projects[index];
+      activeIndex = 0;
+      if (!activeProject) return;
+      if (!activeProject.gallery?.some((item) => item.src)) return;
+      lastFocus = document.activeElement;
+      renderModal();
+      portfolioModal.hidden = false;
+      document.body.classList.add('modal-open');
+      closeButton.focus();
+    };
+
+    const closeModal = () => {
+      portfolioModal.hidden = true;
+      document.body.classList.remove('modal-open');
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    };
+
+    const move = (direction) => {
+      if (!activeProject) return;
+      const length = activeProject.gallery.length;
+      if (length < 2) return;
+      activeIndex = (activeIndex + direction + length) % length;
+      renderModal();
+    };
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => setFilter(button.getAttribute('data-filter') || 'Todos'));
+    });
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => openProject(Number(card.getAttribute('data-project-index'))));
+    });
+
+    closeButton.addEventListener('click', closeModal);
+    prevButton.addEventListener('click', () => move(-1));
+    nextButton.addEventListener('click', () => move(1));
+
+    thumbsEl.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-thumb-index]');
+      if (!button) return;
+      activeIndex = Number(button.getAttribute('data-thumb-index'));
+      renderModal();
+    });
+
+    portfolioModal.addEventListener('click', (event) => {
+      if (event.target === portfolioModal) closeModal();
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (portfolioModal.hidden) return;
+      if (event.key === 'Escape') closeModal();
+      if (event.key === 'ArrowLeft') move(-1);
+      if (event.key === 'ArrowRight') move(1);
+    });
+  }
+</script>

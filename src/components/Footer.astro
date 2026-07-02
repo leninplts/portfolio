@@ -1,0 +1,51 @@
+---
+import { navLinks, site, socialLinks } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="/" aria-label="LyR SAC - Inicio">
+        <span class="brand-mark">L</span>
+        <span class="brand-text">LyR <span>SAC</span></span>
+      </a>
+      <p class="footer-copy">
+        Estudio digital de diseño y desarrollo web. Construimos marcas que crecen,
+        desde Lima para el mundo.
+      </p>
+    </div>
+    <div>
+      <h2>Servicios</h2>
+      <div class="footer-links">
+        <a href="/servicios/">Diseño web</a>
+        <a href="/servicios/">Desarrollo web</a>
+        <a href="/servicios/">UI/UX Design</a>
+        <a href="/servicios/">Apps móviles</a>
+      </div>
+    </div>
+    <div>
+      <h2>Empresa</h2>
+      <div class="footer-links">
+        {navLinks.filter((link) => link.key !== 'inicio').map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </div>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+      <div class="footer-links">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+        <span>{site.location}</span>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 LyR SAC. Todos los derechos reservados.</p>
+    <div class="social-links">
+      {socialLinks.map((link) => (
+        <a href={link.href} aria-label={link.name}>{link.label}</a>
+      ))}
+    </div>
+  </div>
+</footer>

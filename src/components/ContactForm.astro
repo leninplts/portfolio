@@ -1,0 +1,98 @@
+---
+const services = [
+  'Diseño web',
+  'Desarrollo web',
+  'UI/UX Design',
+  'SEO & Marketing',
+  'App móvil',
+  'Mantenimiento web',
+  'Otro',
+];
+---
+
+<div class="contact-card" data-reveal data-reveal-delay="160">
+  <form class="contact-form" data-contact-form aria-label="Formulario de cotización" novalidate>
+    <h2>Solicita tu cotización</h2>
+    <p>Cuéntanos lo esencial y te preparamos una propuesta.</p>
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="nombre">Nombre *</label>
+        <input id="nombre" name="nombre" placeholder="Tu nombre" required />
+      </div>
+      <div class="form-field">
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" placeholder="tu@email.com" required />
+      </div>
+      <div class="form-field">
+        <label for="empresa">Empresa</label>
+        <input id="empresa" name="empresa" placeholder="Nombre de tu empresa" />
+      </div>
+      <div class="form-field">
+        <label for="servicio">Servicio</label>
+        <select id="servicio" name="servicio">
+          {services.map((service) => <option>{service}</option>)}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-field full">
+      <label for="mensaje">Mensaje *</label>
+      <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos sobre tu proyecto, objetivos y plazos..." rows="5" required></textarea>
+    </div>
+
+    <div class="form-error" data-form-error hidden>Por favor completa nombre, email y mensaje.</div>
+
+    <button class="btn btn-primary form-submit" type="submit">Enviar solicitud →</button>
+    <div class="form-note">Al enviar aceptas que LyR SAC se ponga en contacto contigo.</div>
+  </form>
+
+  <div class="success-panel" data-success-panel hidden>
+    <div class="success-icon">✓</div>
+    <div class="success-title">¡Gracias, <span data-success-name>crack</span>!</div>
+    <p>Recibimos tu solicitud. Nuestro equipo te responderá en menos de 24 horas al correo que nos dejaste.</p>
+    <button class="btn btn-outline" type="button" data-reset-form>Enviar otra solicitud</button>
+  </div>
+</div>
+
+<script>
+  const contactForm = document.querySelector('[data-contact-form]');
+
+  if (contactForm) {
+    const card = contactForm.closest('.contact-card');
+    const error = card.querySelector('[data-form-error]');
+    const successPanel = card.querySelector('[data-success-panel]');
+    const successName = card.querySelector('[data-success-name]');
+    const resetButton = card.querySelector('[data-reset-form]');
+
+    const showError = (show) => {
+      error.hidden = !show;
+    };
+
+    contactForm.addEventListener('input', () => showError(false));
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const formData = new FormData(contactForm);
+      const nombre = String(formData.get('nombre') || '').trim();
+      const email = String(formData.get('email') || '').trim();
+      const mensaje = String(formData.get('mensaje') || '').trim();
+
+      if (!nombre || !email || !mensaje || !contactForm.checkValidity()) {
+        showError(true);
+        return;
+      }
+
+      successName.textContent = nombre.split(' ')[0] || 'crack';
+      contactForm.hidden = true;
+      successPanel.hidden = false;
+    });
+
+    resetButton.addEventListener('click', () => {
+      contactForm.reset();
+      showError(false);
+      successPanel.hidden = true;
+      contactForm.hidden = false;
+      contactForm.querySelector('input')?.focus();
+    });
+  }
+</script>

@@ -1,0 +1,17 @@
+{
+  "name": "LyR SAC",
+  "short_name": "LyR SAC",
+  "description": "Diseño y desarrollo web en Puno, Perú.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07182c",
+  "theme_color": "#07182c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

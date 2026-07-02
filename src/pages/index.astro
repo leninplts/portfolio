@@ -1,17 +1,183 @@
 ---
+import CtaBand from '../components/CtaBand.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { featuredProjects } from '../data/projects';
+import { localBusinessSchema, organizationSchema, websiteSchema } from '../data/seo';
+import { processSteps, services } from '../data/services';
+import { site, technologies } from '../data/site';
 
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [organizationSchema, localBusinessSchema, websiteSchema],
+};
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Diseño web en Puno, Perú | LyR SAC"
+  description="Agencia de diseño y desarrollo web en Puno, Perú. Creamos páginas web, e-commerce, apps y experiencias digitales rápidas, elegantes y orientadas a conversión."
+  current="inicio"
+  path="/"
+  schema={schema}
+>
+  <section class="hero">
+    <span class="decor-ring hero-ring-large"></span>
+    <span class="decor-ring hero-ring-small"></span>
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow" data-reveal>Agencia digital · Perú</p>
+        <h1 class="display-title" data-reveal data-reveal-delay="90">
+          Diseño y desarrollo web que <em>impulsa</em> tu marca.
+        </h1>
+        <p class="hero-copy" data-reveal data-reveal-delay="160">
+          En LyR SAC creamos sitios y aplicaciones a medida que combinan diseño elegante con tecnología sólida para hacer crecer tu negocio.
+        </p>
+        <div class="hero-actions" data-reveal data-reveal-delay="230">
+          <a class="btn btn-primary" href="/portafolio/">Ver portafolio</a>
+          <a class="btn btn-secondary" href="/contacto/">Cotizar proyecto</a>
+        </div>
+        <div class="hero-stats" data-reveal data-reveal-delay="300">
+          <div class="hero-stat"><strong>+10</strong><span>Tecnologías</span></div>
+          <div class="hero-stat"><strong>+3</strong><span>Años</span></div>
+          <div class="hero-stat"><strong>+10</strong><span>Clientes</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" data-reveal data-reveal-delay="180">
+        <div class="hero-device">
+          <img src="/page_images/hero-device-stack-transparent.png" alt="Proyectos LyR SAC" loading="eager" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="logo-strip" aria-label="Tecnologías que usamos">
+    <div class="container logo-row">
+      <div class="logo-label">Tecnologías que usamos</div>
+      <div class="logo-marquee">
+        <div class="logo-track">
+          <div class="logo-track-group">{technologies.map((tech) => <span>{tech}</span>)}</div>
+          <div class="logo-track-group" aria-hidden="true">{technologies.map((tech) => <span>{tech}</span>)}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section seo-local-section">
+    <div class="container seo-local-card" data-reveal>
+      <div>
+        <p class="eyebrow">Diseño web en Puno</p>
+        <h2 class="section-title">Tecnología clara para empresas que quieren crecer en <em>Perú</em>.</h2>
+      </div>
+      <div>
+        <p class="lead">
+          Ayudamos a negocios, inmobiliarias, restaurantes, servicios turísticos y marcas locales a tener una presencia digital profesional. Diseñamos páginas web rápidas, administrables y preparadas para campañas, SEO local y captación de clientes por WhatsApp o formularios.
+        </p>
+        <div class="tag-list seo-tags">
+          <span>Diseño web corporativo</span>
+          <span>Landing pages</span>
+          <span>E-commerce</span>
+          <span>SEO local</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="nosotros">
+    <div class="container about-grid">
+      <div class="about-image-wrap" data-reveal>
+        <div class="about-image" role="img" aria-label="Equipo LyR SAC"></div>
+        <span class="about-orbit"></span>
+      </div>
+      <div data-reveal data-reveal-delay="120">
+        <p class="eyebrow">Sobre nosotros</p>
+        <h2 class="section-title">Somos un estudio digital obsesionado con el <em>detalle</em>.</h2>
+        <p class="lead">
+          En LyR SAC unimos estrategia, diseño y tecnología para construir productos digitales que se ven increíbles y, sobre todo, funcionan. Acompañamos a cada cliente desde la idea hasta el lanzamiento y más allá.
+        </p>
+        <div class="stat-grid">
+          <div class="stat-card"><strong>+10</strong><span>Tecnologías</span></div>
+          <div class="stat-card"><strong>+10</strong><span>Clientes</span></div>
+          <div class="stat-card"><strong>+3</strong><span>Años</span></div>
+          <div class="stat-card"><strong>98%</strong><span>Satisfacción</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-compact-top">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div>
+          <p class="eyebrow">Servicios</p>
+          <h2 class="section-title">Todo lo que tu marca necesita <em>en un solo lugar</em>.</h2>
+        </div>
+        <a class="btn btn-outline" href="/servicios/">Ver todos los servicios →</a>
+      </div>
+      <div class="cards-grid">
+        {services.map((service, index) => (
+          <article class="service-card" data-reveal data-reveal-delay={String((index % 3) * 90)}>
+            <span class="service-number">{service.number}</span>
+            <h3>{service.title}</h3>
+            <p>{service.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt section-compact-top">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div>
+          <p class="eyebrow">Portafolio</p>
+          <h2 class="section-title">Proyectos <em>recientes</em>.</h2>
+        </div>
+        <a class="btn btn-outline" href="/portafolio/">Ver portafolio completo →</a>
+      </div>
+      <div class="projects-grid">
+        {featuredProjects.map((project, index) => (
+          <a class="project-card" href="/portafolio/" data-reveal data-reveal-delay={String(index * 100)}>
+            <div class="project-thumb">
+              <img
+                src={project.thumb}
+                alt={`Captura del proyecto ${project.title} de LyR SAC`}
+                loading="lazy"
+                decoding="async"
+                style={`object-position: ${project.thumbPosition ?? 'top center'};`}
+              />
+            </div>
+            <div class="project-body">
+              <span class="project-label">{project.label}</span>
+              <h3>{project.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-compact-top">
+    <div class="container">
+      <div class="section-header centered" data-reveal>
+        <p class="eyebrow">Cómo trabajamos</p>
+        <h2 class="section-title">Un proceso claro, <em>sin sorpresas</em>.</h2>
+      </div>
+      <div class="process-grid">
+        {processSteps.map((step, index) => (
+          <article class="process-card" data-reveal data-reveal-delay={String(index * 90)}>
+            <span class="process-number">{step.number}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    before="¿Listo para llevar tu marca al"
+    highlight="siguiente nivel"
+    after="?"
+    text="Cuéntanos tu idea y te respondemos en menos de 24 horas con una propuesta a tu medida."
+    cta="Empezar mi proyecto →"
+  />
+</BaseLayout>

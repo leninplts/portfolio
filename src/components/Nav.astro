@@ -1,0 +1,32 @@
+---
+import { navLinks } from '../data/site';
+
+type Props = { current: string };
+const { current } = Astro.props;
+---
+
+<nav class="site-nav" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="LyR SAC - Inicio">
+      <span class="brand-mark">L</span>
+      <span class="brand-text">LyR <span>SAC</span></span>
+    </a>
+
+    <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="Abrir menú" />
+    <label class="nav-burger" for="nav-toggle" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <div class="nav-links">
+      {navLinks.map((link) => (
+        <a href={link.href} aria-current={current === link.key ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <a class="nav-cta" href="/contacto/">Hablemos →</a>
+  </div>
+</nav>

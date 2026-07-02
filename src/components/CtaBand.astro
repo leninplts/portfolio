@@ -1,0 +1,24 @@
+---
+type Props = {
+  before: string;
+  highlight: string;
+  after?: string;
+  text: string;
+  cta: string;
+  href?: string;
+};
+
+const { before, highlight, after = '', text, cta, href = '/contacto/' } = Astro.props;
+---
+
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <span class="cta-ring cta-ring-left"></span>
+      <span class="cta-ring cta-ring-right"></span>
+      <h2>{before} <em>{highlight}</em>{after}</h2>
+      <p>{text}</p>
+      <a class="btn btn-primary" href={href}>{cta}</a>
+    </div>
+  </div>
+</section>

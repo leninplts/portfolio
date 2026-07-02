@@ -1,0 +1,96 @@
+---
+import CtaBand from '../components/CtaBand.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema, organizationSchema } from '../data/seo';
+import { processSteps, services } from '../data/services';
+import { site } from '../data/site';
+
+const schema = [
+  organizationSchema,
+  breadcrumbSchema([
+    { name: 'Inicio', path: '/' },
+    { name: 'Servicios', path: '/servicios/' },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${site.url}/servicios/#service`,
+    serviceType: 'Diseño web y desarrollo web',
+    name: 'Servicios de diseño web y desarrollo digital en Puno, Perú',
+    description:
+      'Diseño web, desarrollo web, UI/UX, apps móviles, SEO y mantenimiento para empresas en Puno y Perú.',
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: [
+      { '@type': 'City', name: 'Puno' },
+      { '@type': 'Country', name: 'Perú' },
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Servicios digitales',
+      itemListElement: services.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: service.title },
+      })),
+    },
+  },
+];
+---
+
+<BaseLayout
+  title="Servicios de diseño web en Puno y Perú | LyR SAC"
+  description="Diseño web, desarrollo web, UI/UX, apps móviles, SEO y mantenimiento para empresas en Puno y Perú. Soluciones digitales rápidas, escalables y a medida."
+  current="servicios"
+  path="/servicios/"
+  schema={schema}
+>
+  <PageHero
+    crumb="Servicios"
+    eyebrow="Lo que hacemos"
+    before="Servicios que hacen"
+    highlight="crecer"
+    after=" tu negocio."
+    description="Desde la primera idea hasta el mantenimiento, cubrimos todo el ciclo de vida de tu presencia digital con un solo equipo."
+  />
+
+  <section class="section">
+    <div class="container services-detail">
+      {services.map((service) => (
+        <article class="service-detail" data-reveal>
+          <span class="service-detail-number">{service.number}</span>
+          <div>
+            <h2>{service.title}</h2>
+            <p>{service.description}</p>
+            <div class="tag-list">{service.tags.map((tag) => <span>{tag}</span>)}</div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section-compact-top">
+    <div class="container">
+      <div class="section-header centered" data-reveal>
+        <p class="eyebrow">Cómo trabajamos</p>
+        <h2 class="section-title">Un proceso claro, <em>sin sorpresas</em>.</h2>
+      </div>
+      <div class="process-grid">
+        {processSteps.map((step, index) => (
+          <article class="process-card" data-reveal data-reveal-delay={String(index * 90)}>
+            <span class="process-number">{step.number}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    before="¿No estás seguro de qué"
+    highlight="necesitas"
+    after="?"
+    text="Cuéntanos tu idea y te ayudamos a encontrar la mejor solución para tu negocio, sin compromiso."
+    cta="Solicitar asesoría →"
+  />
+</BaseLayout>

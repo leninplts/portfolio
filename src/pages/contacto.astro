@@ -1,0 +1,81 @@
+---
+import ContactForm from '../components/ContactForm.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema, organizationSchema } from '../data/seo';
+import { site } from '../data/site';
+
+const schema = [
+  organizationSchema,
+  breadcrumbSchema([
+    { name: 'Inicio', path: '/' },
+    { name: 'Contacto', path: '/contacto/' },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'Contacto | LyR SAC',
+    url: `${site.url}/contacto/`,
+    mainEntity: { '@id': `${site.url}/#organization` },
+  },
+];
+---
+
+<BaseLayout
+  title="Contacto LyR SAC | Cotiza diseño web en Puno"
+  description="Cotiza tu página web, e-commerce, app o proyecto digital con LyR SAC. Atendemos empresas en Puno, Perú y de forma remota por WhatsApp o email."
+  current="contacto"
+  path="/contacto/"
+  schema={schema}
+>
+  <section class="contact-hero">
+    <span class="decor-ring page-ring"></span>
+    <div class="container">
+      <div class="breadcrumb" data-reveal>
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <strong>Contacto</strong>
+      </div>
+
+      <div class="contact-grid">
+        <div data-reveal data-reveal-delay="90">
+          <p class="eyebrow">Contacto</p>
+          <h1 class="display-title contact-title">Cuéntanos sobre tu <em>proyecto</em>.</h1>
+          <p class="contact-copy">Completa el formulario o escríbenos directamente. Te respondemos en menos de 24 horas.</p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-icon">✉</span>
+              <div>
+                <div class="contact-kicker">Email</div>
+                <a class="contact-value" href={`mailto:${site.email}`}>{site.email}</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">☏</span>
+              <div>
+                <div class="contact-kicker">Teléfono / WhatsApp</div>
+                <a class="contact-value" href={`tel:${site.phoneHref}`}>{site.phone}</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">⌖</span>
+              <div>
+                <div class="contact-kicker">Ubicación</div>
+                <div class="contact-value">{site.location}</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">◷</span>
+              <div>
+                <div class="contact-kicker">Horario</div>
+                <div class="contact-value">Lun - Sáb · 9:00 a 18:00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

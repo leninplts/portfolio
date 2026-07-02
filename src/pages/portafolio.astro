@@ -1,0 +1,54 @@
+---
+import CtaBand from '../components/CtaBand.astro';
+import PageHero from '../components/PageHero.astro';
+import PortfolioGallery from '../components/PortfolioGallery.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../data/projects';
+import { breadcrumbSchema, organizationSchema } from '../data/seo';
+import { site } from '../data/site';
+
+const schema = [
+  organizationSchema,
+  breadcrumbSchema([
+    { name: 'Inicio', path: '/' },
+    { name: 'Portafolio', path: '/portafolio/' },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: projects.slice(0, 6).map((project, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: project.title,
+      url: `${site.url}/portafolio/`,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Portafolio de diseño web y desarrollo | LyR SAC Perú"
+  description="Proyectos de diseño web, desarrollo web, e-commerce, UI/UX y branding realizados por LyR SAC para marcas en Puno y Perú."
+  current="portafolio"
+  path="/portafolio/"
+  schema={schema}
+>
+  <PageHero
+    crumb="Portafolio"
+    eyebrow="Nuestro trabajo"
+    before="Proyectos que hablan"
+    highlight="por nosotros"
+    after="."
+    description="Una selección de marcas a las que ayudamos a destacar. Filtra por categoría y haz clic en un proyecto para ver la galería completa."
+  />
+
+  <PortfolioGallery />
+
+  <CtaBand
+    before="¿Tu proyecto podría ser el"
+    highlight="próximo"
+    after="?"
+    text="Hablemos de tu idea. Te respondemos en menos de 24 horas con una propuesta a tu medida."
+    cta="Empezar mi proyecto →"
+  />
+</BaseLayout>

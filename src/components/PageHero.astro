@@ -1,0 +1,26 @@
+---
+type Props = {
+  crumb: string;
+  eyebrow: string;
+  before: string;
+  highlight: string;
+  after?: string;
+  description: string;
+};
+
+const { crumb, eyebrow, before, highlight, after = '', description } = Astro.props;
+---
+
+<header class="page-hero">
+  <span class="decor-ring page-ring"></span>
+  <div class="container page-hero-content">
+    <div class="breadcrumb" data-reveal data-reveal-delay="0">
+      <a href="/">Inicio</a>
+      <span>/</span>
+      <strong>{crumb}</strong>
+    </div>
+    <p class="eyebrow" data-reveal data-reveal-delay="90">{eyebrow}</p>
+    <h1 data-reveal data-reveal-delay="160">{before} <em>{highlight}</em>{after}</h1>
+    <p class="page-intro" data-reveal data-reveal-delay="230">{description}</p>
+  </div>
+</header>
