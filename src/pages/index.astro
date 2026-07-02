@@ -20,32 +20,73 @@ const schema = {
   schema={schema}
 >
   <section class="hero">
-    <span class="decor-ring hero-ring-large"></span>
-    <span class="decor-ring hero-ring-small"></span>
     <div class="container hero-grid">
-      <div>
-        <p class="eyebrow" data-reveal>Agencia digital · Perú</p>
-        <h1 class="display-title" data-reveal data-reveal-delay="90">
-          Diseño y desarrollo web que <em>impulsa</em> tu marca.
-        </h1>
-        <p class="hero-copy" data-reveal data-reveal-delay="160">
-          En LyR SAC creamos sitios y aplicaciones a medida que combinan diseño elegante con tecnología sólida para hacer crecer tu negocio.
-        </p>
-        <div class="hero-actions" data-reveal data-reveal-delay="230">
-          <a class="btn btn-primary" href="/portafolio/">Ver portafolio</a>
-          <a class="btn btn-secondary" href="/contacto/">Cotizar proyecto</a>
+      <div class="hero-lead">
+        <div class="hero-greeting" data-reveal>
+          <p>
+            <strong>¡Hola! bienvenido</strong><br />
+            a LyR SAC
+          </p>
+          <span class="hero-greeting-thumb">
+            <img src="/page_images/nosotros.jpg" alt="Equipo LyR SAC" loading="eager" />
+          </span>
+          <p class="hero-greeting-copy">
+            Diseño y desarrollo web para<br />
+            el mundo moderno
+          </p>
         </div>
-        <div class="hero-stats" data-reveal data-reveal-delay="300">
-          <div class="hero-stat"><strong>+10</strong><span>Tecnologías</span></div>
-          <div class="hero-stat"><strong>+3</strong><span>Años</span></div>
-          <div class="hero-stat"><strong>+10</strong><span>Clientes</span></div>
+
+        <h1 class="display-title" data-reveal data-reveal-delay="90">
+          <span class="title-line">Diseño <span class="amp">&amp;</span></span>
+          <span class="title-line title-muted">Desarrollo</span>
+        </h1>
+
+        <div class="hero-cta-row" data-reveal data-reveal-delay="230">
+          <p class="hero-copy">
+            Tu puerta de entrada a lo digital,<br />
+            moderno y a medida
+          </p>
+          <div class="hero-cta-group">
+            <a class="btn btn-primary hero-explore" href="/portafolio/">Ver nuestro portafolio</a>
+            <a class="btn-circle" href="/contacto/" aria-label="Cotizar proyecto">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </div>
         </div>
       </div>
+
       <div class="hero-visual" data-reveal data-reveal-delay="180">
+        <span class="hero-disc"></span>
         <div class="hero-device">
           <img src="/page_images/hero-device-stack-transparent.png" alt="Proyectos LyR SAC" loading="eager" />
         </div>
+        <span class="hero-scroll">Scroll Down ↓</span>
       </div>
+    </div>
+
+    <div class="container hero-cards">
+      {featuredProjects.map((project, index) => (
+        <a class="hero-card" href="/portafolio/" data-reveal data-reveal-delay={String(320 + index * 100)}>
+          <div class="hero-card-thumb">
+            <img
+              src={project.thumb}
+              alt={`Proyecto ${project.title}`}
+              loading="lazy"
+              decoding="async"
+              style={`object-position: ${project.thumbPosition ?? 'top center'};`}
+            />
+          </div>
+          <div class="hero-card-body">
+            <div class="hero-card-titles">
+              <strong>{project.title}</strong>
+              <span>{project.label}</span>
+            </div>
+            <span class="hero-card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </span>
+          </div>
+        </a>
+      ))}
     </div>
   </section>
 
