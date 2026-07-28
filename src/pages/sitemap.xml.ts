@@ -26,6 +26,7 @@ const pages = [
     ),
   },
   { path: '/contacto/', priority: '0.7', changefreq: 'monthly', images: [] },
+  { path: '/chanchito/privacidad/', priority: '0.3', changefreq: 'yearly', images: [] },
 ];
 
 const escapeXml = (value: string) =>

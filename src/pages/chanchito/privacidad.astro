@@ -1,0 +1,318 @@
+---
+import PageHero from '../../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbSchema, organizationSchema } from '../../data/seo';
+import { site } from '../../data/site';
+
+const app = {
+  name: 'Chanchito',
+  owner: 'Lenin Jose Mamani Huaylla',
+  email: 'lenin.huaylla@gmail.com',
+  effectiveDate: '27 de julio de 2026',
+  effectiveDateISO: '2026-07-27',
+  updatedDate: '27 de julio de 2026',
+  updatedDateISO: '2026-07-27',
+  path: '/chanchito/privacidad/',
+};
+
+const policyUrl = `${site.url}${app.path}`;
+
+const highlights = [
+  {
+    title: 'Sin cuenta ni registro',
+    text: 'Chanchito funciona sin usuario, sin contraseña en la nube y sin conexión a un servidor del responsable.',
+  },
+  {
+    title: 'Tus datos viven en tu equipo',
+    text: 'La información financiera se guarda localmente en tu dispositivo. No la recibimos ni podemos acceder a ella de forma remota.',
+  },
+  {
+    title: 'Sin publicidad ni rastreo',
+    text: 'No incluimos anuncios, analítica, perfiles de marketing ni reporte automático de fallos.',
+  },
+];
+
+const schema = [
+  organizationSchema,
+  breadcrumbSchema([
+    { name: 'Inicio', path: '/' },
+    { name: 'Chanchito', path: app.path },
+    { name: 'Política de privacidad', path: app.path },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'PrivacyPolicy',
+    '@id': `${policyUrl}#privacypolicy`,
+    name: `Política de privacidad de ${app.name}`,
+    url: policyUrl,
+    inLanguage: 'es-PE',
+    datePublished: app.effectiveDateISO,
+    dateModified: app.updatedDateISO,
+    publisher: { '@id': `${site.url}/#organization` },
+    about: {
+      '@type': 'MobileApplication',
+      name: app.name,
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Android',
+      author: { '@type': 'Person', name: app.owner },
+    },
+  },
+];
+---
+
+<BaseLayout
+  title="Política de privacidad de Chanchito | LyR SAC"
+  description="Política de privacidad de Chanchito, la app de finanzas personales que funciona sin cuenta, guarda tus datos solo en tu dispositivo y no usa publicidad ni analítica."
+  current="privacidad"
+  path={app.path}
+  schema={schema}
+>
+  <PageHero
+    crumb="Chanchito · Privacidad"
+    eyebrow="Legal"
+    before="Política de"
+    highlight="privacidad"
+    after=" de Chanchito."
+    description="Cómo trata la información la aplicación de finanzas personales Chanchito. Resumen corto: todo se queda en tu dispositivo."
+  />
+
+  <section class="section legal-page">
+    <div class="container legal-shell">
+      <div class="legal-meta" data-reveal>
+        <div class="legal-meta-item">
+          <span>Entrada en vigor</span>
+          <strong><time datetime={app.effectiveDateISO}>{app.effectiveDate}</time></strong>
+        </div>
+        <div class="legal-meta-item">
+          <span>Última actualización</span>
+          <strong><time datetime={app.updatedDateISO}>{app.updatedDate}</time></strong>
+        </div>
+        <div class="legal-meta-item">
+          <span>Aplicación</span>
+          <strong>Chanchito · Android</strong>
+        </div>
+        <div class="legal-meta-item">
+          <span>Contacto de privacidad</span>
+          <strong><a href={`mailto:${app.email}`}>{app.email}</a></strong>
+        </div>
+      </div>
+
+      <div class="legal-highlights">
+        {highlights.map((item, index) => (
+          <article class="legal-highlight" data-reveal data-reveal-delay={String(index * 90)}>
+            <h2>{item.title}</h2>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="legal-body">
+        <article class="legal-block" data-reveal>
+          <span class="legal-number">01</span>
+          <div class="legal-content">
+            <h2>Responsable</h2>
+            <p>
+              Chanchito es una aplicación de finanzas personales publicada por Lenin Jose Mamani Huaylla.
+            </p>
+            <ul class="legal-list">
+              <li>Correo de contacto y privacidad: <a href={`mailto:${app.email}`}>{app.email}</a></li>
+              <li>Sitio web de esta política: <a href={app.path}>{policyUrl}</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="legal-block" data-reveal>
+          <span class="legal-number">02</span>
+          <div class="legal-content">
+            <h2>Alcance</h2>
+            <p>
+              Esta política explica cómo Chanchito trata la información cuando se utiliza la aplicación. Chanchito
+              funciona sin registro, sin cuenta de usuario y sin conexión a un servidor del responsable.
+            </p>
+          </div>
+        </article>
+
+        <article class="legal-block" data-reveal>
+          <span class="legal-number">03</span>
+          <div class="legal-content">
+            <h2>Información tratada por la aplicación</h2>
+            <p>
+              El usuario puede registrar información financiera personal, como nombres de cuentas, saldos iniciales,
+              ingresos, gastos, transferencias, categorías, presupuestos, notas, monedas y fechas de movimientos.
+            </p>
+            <p>
+              Esta información se procesa y almacena localmente en el dispositivo del usuario. El responsable no
+              recopila, recibe ni puede acceder remotamente a esta información.
+            </p>
+            <p>
+              Chanchito no solicita el nombre real, dirección, número telefónico, correo electrónico, ubicación,
+              contactos, fotografías, micrófono, números de tarjetas ni credenciales bancarias del usuario.
+            </p>
+          </div>
+        </article>
+
+        <article class="legal-block" data-reveal>
+          <span class="legal-number">04</span>
+          <div class="legal-content">
+            <h2>Finalidad del tratamiento local</h2>
+            <p>
+              La información registrada se utiliza exclusivamente para proporcionar las funciones de la aplicación,
+              entre ellas:
+            </p>
+            <ul class="legal-list">
+              <li>Calcular saldos de cuentas.</li>
+              <li>Registrar ingresos, gastos y transferencias.</li>
+              <li>Mostrar presupuestos, reportes y tendencias.</li>
+              <li>Permitir copias de seguridad y restauración manual.</li>
+              <li>Proteger el acceso a la aplicación mediante PIN o biometría opcional.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="legal-block" data-reveal>
+          <span class="legal-number">05</span>
+          <div class="legal-content">
+            <h2>Almacenamiento y seguridad</h2>
+            <p>
+              La información financiera se almacena en una base de datos SQLite dentro del almacenamiento privado de
+              la aplicación.
+            </p>
+            <p>
+              Si el usuario activa un PIN, Chanchito almacena una representación hash del PIN y una sal aleatoria
+              mediante el almacenamiento seguro del sistema. El PIN no se guarda en texto legible.
+            </p>
+            <p>
+              La autenticación biométrica es opcional y es procesada por el sistema operativo del dispositivo.
+              Chanchito no recibe ni almacena huellas digitales, imágenes faciales ni plantillas biométricas.
+            </p>
+            <p class="legal-callout">
+              El PIN y la biometría restringen el acceso desde la interfaz de la aplicación, pero no implican que toda
+              la base de datos financiera esté cifrada.
+            </p>
+          </div>
+        </article>
+
+        <article class="legal-block" data-reveal>
+          <span class="legal-number">06</span>
+          <div class="legal-content">
+            <h2>Copias de seguridad</h2>
+            <p>
+              El usuario puede generar manualmente una copia de seguridad en formato JSON. Esta copia puede contener
+              las cuentas, categorías, movimientos, presupuestos, montos, monedas, notas y fechas registrados en la
+              aplicación.
+            </p>
+            <p class="legal-callout">
+              El archivo de copia de seguridad no está cifrado y puede ser legible por cualquier persona o servicio que
+              tenga acceso a él. El usuario decide si lo comparte y selecciona la aplicación o servicio de destino
+              mediante las opciones del sistema operativo.
+            </p>
+            <p>
+              Chanchito no sube automáticamente las copias de seguridad a servidores del responsable. Los servicios
+              externos elegidos por el usuario, como almacenamiento en la nube, correo o mensajería, aplican sus
+              propias políticas de privacidad y seguridad.
+            </p>
+            <p>
+              El usuario es responsable de guardar las copias de seguridad en un lugar seguro y de eliminar las copias
+              que ya no necesite.
+            </p>
+          </div>
+        </article>
+
+        <article class="legal-block" data-reveal>
+          <span class="legal-number">07</span>
+          <div class="legal-content">
+            <h2>Recopilación, publicidad y terceros</h2>
+            <p>
+              Chanchito no incorpora publicidad, herramientas de analítica, seguimiento de actividad, perfiles de
+              marketing ni servicios de reporte automático de fallos.
+            </p>
+            <p>
+              La aplicación no vende información y no comparte automáticamente información financiera con el
+              responsable ni con terceros.
+            </p>
+            <p>
+              Google Play y el sistema operativo Android pueden tratar información de acuerdo con sus propias
+              políticas cuando el usuario descarga, instala o utiliza servicios proporcionados por dichas plataformas.
+              Ese tratamiento es independiente de Chanchito.
+            </p>
+          </div>
+        </article>
+
+        <article class="legal-block" data-reveal>
+          <span class="legal-number">08</span>
+          <div class="legal-content">
+            <h2>Permisos del dispositivo</h2>
+            <p>Chanchito puede utilizar funciones del sistema para:</p>
+            <ul class="legal-list">
+              <li>Verificar la disponibilidad y el resultado de la autenticación biométrica.</li>
+              <li>Seleccionar un archivo de copia de seguridad para restaurarlo.</li>
+              <li>Compartir una copia de seguridad con una aplicación elegida por el usuario.</li>
+            </ul>
+            <p>
+              La aplicación no utiliza estos permisos para enviar automáticamente información al responsable.
+            </p>
+          </div>
+        </article>
+
+        <article class="legal-block" data-reveal>
+          <span class="legal-number">09</span>
+          <div class="legal-content">
+            <h2>Conservación y eliminación</h2>
+            <p>
+              La información permanece en el dispositivo hasta que el usuario elimina registros, borra el
+              almacenamiento de Chanchito desde la configuración de Android o desinstala la aplicación.
+            </p>
+            <p>
+              Al borrar el almacenamiento o desinstalar Chanchito se eliminan los datos guardados dentro del
+              almacenamiento de la aplicación. Esta acción no elimina archivos de copia de seguridad que el usuario
+              haya guardado o compartido fuera de la aplicación; dichos archivos deben eliminarse directamente desde el
+              lugar donde fueron almacenados.
+            </p>
+            <p>
+              Chanchito no crea cuentas de usuario en línea, por lo que no existe una cuenta remota que deba
+              solicitarse eliminar al responsable.
+            </p>
+          </div>
+        </article>
+
+        <article class="legal-block" data-reveal>
+          <span class="legal-number">10</span>
+          <div class="legal-content">
+            <h2>Menores de edad</h2>
+            <p>
+              Chanchito no está dirigida a menores de 13 años. El responsable no recopila deliberadamente información
+              de menores de 13 años.
+            </p>
+          </div>
+        </article>
+
+        <article class="legal-block" data-reveal>
+          <span class="legal-number">11</span>
+          <div class="legal-content">
+            <h2>Cambios a esta política</h2>
+            <p>
+              Esta política puede actualizarse para reflejar cambios en las funciones de Chanchito o en los requisitos
+              legales y de las plataformas de distribución. La versión vigente y su fecha de actualización estarán
+              disponibles en:
+            </p>
+            <p><a class="legal-url" href={app.path}>{policyUrl}</a></p>
+          </div>
+        </article>
+
+        <article class="legal-block" data-reveal>
+          <span class="legal-number">12</span>
+          <div class="legal-content">
+            <h2>Contacto</h2>
+            <p>
+              Para consultas sobre esta política o el tratamiento de información en Chanchito, puede escribir a:
+            </p>
+            <ul class="legal-list">
+              <li>Lenin Jose Mamani Huaylla</li>
+              <li>Correo: <a href={`mailto:${app.email}`}>{app.email}</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
